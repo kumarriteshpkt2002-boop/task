@@ -1,0 +1,256 @@
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent-color, var(--accent));
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: var(--accent-color, var(--text));
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 500;
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.section-header .section-title { margin-bottom: 0; }
+
+/* Status bar */
+.status-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg3);
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.status-bar-seg {
+  transition: width 0.5s ease !important;
+}
+
+.status-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Task list */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg3);
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease !important;
+}
+
+.task-row:hover { border-color: var(--border2); }
+
+.task-row.task-overdue { border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.04); }
+
+.task-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-row-title {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-row-project {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.task-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.task-due {
+  font-size: 12px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+.task-due.overdue { color: var(--danger); }
+
+.overdue-card { border-color: rgba(239,68,68,0.25) !important; }
+
+/* Project list */
+.project-list { display: flex; flex-direction: column; gap: 8px; }
+
+.project-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg3);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.project-row:hover { border-color: var(--border2); }
+
+.project-row-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-dim);
+  color: var(--accent2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.project-row-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-row-name { font-size: 14px; font-weight: 500; }
+.project-row-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* Workload */
+.workload-list { display: flex; flex-direction: column; gap: 12px; }
+
+.workload-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workload-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 120px;
+  flex-shrink: 0;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.workload-user span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workload-bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workload-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.workload-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.5s ease !important;
+}
+
+.workload-count {
+  font-size: 12px;
+  color: var(--text3);
+  width: 24px;
+  text-align: right;
+}
